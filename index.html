@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Letter for Dayan ♡</title>
+<title>A Letter for Dayan</title>
 
 <style>
 * {
@@ -13,124 +13,231 @@
 body {
   margin: 0;
   min-height: 100vh;
+  background:
+    radial-gradient(ellipse at center, #806448 0%, #493322 65%, #211811 100%);
   display: flex;
   justify-content: center;
   align-items: center;
-  background:
-    radial-gradient(ellipse, #70563d, #241b16 85%);
   font-family: Georgia, serif;
   overflow-x: hidden;
   color: #60442e;
 }
 
-.container {
-  text-align: center;
-  padding: 25px;
+.scene {
   width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 45px 15px 35px;
 }
 
-.small {
-  color: #d7c09a;
-  letter-spacing: 4px;
+.heading {
+  color: #e4d1ad;
+  text-align: center;
+  letter-spacing: 5px;
   font-size: 11px;
   margin-bottom: 35px;
 }
 
-.envelope {
+.envelope-wrap {
+  width: min(680px, 94vw);
+  height: 440px;
   position: relative;
-  width: min(340px, 85vw);
-  height: 225px;
-  margin: 50px auto 30px;
-  background: #d8c095;
-  background-image:
-    radial-gradient(ellipse at 20% 20%, #f0dfbb, transparent 55%),
-    linear-gradient(135deg, #ddc89e, #ad9063);
-  box-shadow: 0 15px 40px #0008;
-  border-radius: 4px;
-  cursor: pointer;
+  perspective: 1300px;
+  margin: 35px auto 15px;
 }
 
-.envelope::before {
+.envelope {
+  position: absolute;
+  inset: 20px 0 0;
+  border-radius: 5px;
+  background:
+    radial-gradient(ellipse at 20% 20%,
+      rgba(255,255,255,.48), transparent 50%),
+    radial-gradient(ellipse at 85% 85%,
+      rgba(105,68,35,.3), transparent 50%),
+    linear-gradient(135deg,#e9d8b5,#c6a879);
+  box-shadow:
+    0 28px 65px rgba(0,0,0,.5),
+    inset 0 0 35px rgba(112,75,38,.22);
+  overflow: visible;
+}
+
+.envelope::after {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(145deg, transparent 49.5%, #b79b70 50%, transparent 50.5%),
-    linear-gradient(35deg, transparent 49.5%, #c1a77d 50%, transparent 50.5%);
-}
-
-.flap {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 58%;
-  background: linear-gradient(160deg, #eddbb6, #b99b6d);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  transform-origin: top;
-  transition: transform 1s;
-  z-index: 4;
-}
-
-.seal {
-  position: absolute;
-  top: 48%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(circle at 30% 25%, #a34a42, #692126);
-  color: #f0d7b4;
-  width: 55px;
-  height: 55px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 25px;
-  z-index: 5;
-  box-shadow: 0 4px 8px #0005;
-  transition: opacity .4s;
-}
-
-.name {
-  position: absolute;
-  top: 70%;
-  width: 100%;
-  font-size: 27px;
-  font-style: italic;
-  z-index: 3;
+  pointer-events: none;
+  opacity: .2;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 8px,
+    rgba(95,65,35,.17) 9px,
+    transparent 10px 17px
+  );
+  border-radius: inherit;
 }
 
 .letter {
   position: absolute;
-  left: 5%;
-  width: 90%;
-  bottom: 10px;
-  height: 195px;
-  overflow: hidden;
-  padding: 22px;
-  background:
-    radial-gradient(circle at 15% 15%, #fff8df, transparent 60%),
-    #eddfbd;
-  box-shadow: 0 0 12px #63472b55;
-  text-align: left;
-  transition: transform 1s, height 1s;
   z-index: 2;
+  left: 7%;
+  width: 86%;
+  bottom: 12px;
+  height: 270px;
+  overflow: hidden;
+  padding: 28px 32px;
+  background:
+    radial-gradient(ellipse at 20% 10%,
+      #fff9e6, transparent 65%),
+    linear-gradient(135deg,#f3e7cc,#e1cda7);
+  box-shadow: 0 5px 20px rgba(55,32,14,.25);
+  transition:
+    transform 1.3s cubic-bezier(.2,.8,.2,1),
+    height 1s;
+  text-align: left;
 }
 
 .letter h2 {
-  font-size: 25px;
-  font-weight: normal;
+  font-size: 30px;
   font-style: italic;
+  font-weight: normal;
+  margin: 0 0 20px;
 }
 
 .letter p {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.8;
+  margin-bottom: 15px;
 }
 
 .signature {
   text-align: right;
   font-style: italic;
 }
+
+.pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(145deg,
+      transparent 49.5%,
+      rgba(143,106,63,.42) 50%,
+      transparent 50.7%),
+    linear-gradient(35deg,
+      transparent 49.5%,
+      rgba(143,106,63,.35) 50%,
+      transparent 50.7%);
+}
+
+.flap {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 62%;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  background:
+    linear-gradient(145deg,
+      #f0dfbd, #c8a879);
+  clip-path: polygon(0 0,100% 0,50% 100%);
+  filter: drop-shadow(0 7px 5px rgba(65,40,20,.25));
+  transition: transform 1.2s ease;
+}
+
+.name {
+  position: absolute;
+  z-index: 4;
+  top: 72%;
+  width: 100%;
+  text-align: center;
+  font-size: 32px;
+  font-style: italic;
+  color: #725234;
+  text-shadow: 0 1px 1px #fff3d4;
+  pointer-events: none;
+}
+
+/* THE BIG RED WAX SEAL */
+
+.seal {
+  position: absolute;
+  z-index: 7;
+  top: 47%;
+  left: 50%;
+  width: 112px;
+  height: 112px;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    radial-gradient(circle at 30% 23%,
+      #b95a50 0%,
+      #922f30 35%,
+      #6d2028 75%,
+      #46161c 100%);
+
+  box-shadow:
+    0 8px 15px rgba(44,17,13,.5),
+    inset 0 3px 7px rgba(255,190,150,.45),
+    inset 0 -7px 12px rgba(40,5,8,.45);
+
+  transition:
+    opacity .5s,
+    transform .5s;
+}
+
+.seal::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 2px solid rgba(224,175,125,.8);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 3px rgba(70,20,20,.35);
+}
+
+.seal::after {
+  content: "";
+  position: absolute;
+  inset: 17px;
+  border: 1px solid rgba(235,188,140,.55);
+  border-radius: 50%;
+}
+
+.seal-letter {
+  font-size: 59px;
+  font-family: "Times New Roman", serif;
+  font-style: italic;
+  font-weight: bold;
+  color: #e5c08d;
+  z-index: 2;
+  text-shadow:
+    1px 2px 1px #4c1719,
+    -1px -1px 1px #f4d2a3,
+    0 0 8px rgba(255,218,165,.3);
+  transform: translateY(-2px);
+}
+
+.seal-ornament {
+  position: absolute;
+  z-index: 1;
+  color: rgba(235,191,145,.65);
+  font-size: 13px;
+  top: 13px;
+}
+
+/* OPENING ANIMATION */
 
 .open .flap {
   transform: rotateX(180deg);
@@ -139,85 +246,135 @@ body {
 
 .open .seal {
   opacity: 0;
+  transform: translate(-50%,-50%) scale(.6);
+  pointer-events: none;
 }
 
 .open .letter {
-  height: 390px;
-  transform: translateY(-165px);
+  height: 420px;
+  transform: translateY(-225px);
   z-index: 6;
 }
 
 .hint {
-  color: #e4d0ad;
+  color: #e6d3b1;
+  font-size: 15px;
   font-style: italic;
-  margin-top: 30px;
+  margin-top: 20px;
 }
 
 button {
-  background: #762f32;
-  color: #f5e5c7;
-  border: 1px solid #b68b65;
-  padding: 13px 27px;
-  border-radius: 30px;
-  font-family: Georgia, serif;
-  font-size: 14px;
+  background: linear-gradient(135deg,#823a39,#571f25);
+  color: #f3dfbd;
+  border: 1px solid #bd936d;
+  padding: 15px 32px;
+  border-radius: 35px;
+  font-family: Georgia,serif;
+  font-size: 15px;
+  margin-top: 18px;
   cursor: pointer;
-  margin-top: 15px;
+  box-shadow: 0 5px 15px #0004;
 }
 
 button:hover {
-  background: #913d40;
+  background: #984c46;
 }
 
 .footer {
-  color: #bda88b;
+  color: #c9b18d;
   font-size: 10px;
-  letter-spacing: 3px;
+  letter-spacing: 4px;
   margin-top: 35px;
 }
 
+@media(max-width:500px) {
+  .envelope-wrap {
+    height: 320px;
+  }
+
+  .letter {
+    padding: 20px;
+    height: 205px;
+  }
+
+  .letter h2 {
+    font-size: 24px;
+  }
+
+  .letter p {
+    font-size: 13px;
+  }
+
+  .seal {
+    width: 88px;
+    height: 88px;
+  }
+
+  .seal-letter {
+    font-size: 48px;
+  }
+
+  .name {
+    font-size: 25px;
+  }
+
+  .open .letter {
+    height: 350px;
+    transform: translateY(-175px);
+  }
+}
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="scene">
 
-  <div class="small">
+  <div class="heading">
     A LITTLE SOMETHING FOR SOMEONE SPECIAL
   </div>
 
-  <div class="envelope" id="envelope">
+  <div class="envelope-wrap" id="wrap">
 
-    <div class="letter">
-      <h2>Dear Dayan, ♡</h2>
+    <div class="envelope">
 
-      <p>
-        I made this little letter just for you.
-        It's a small way of reminding you how
-        much you mean to me.
-      </p>
+      <div class="letter">
+        <h2>Dear Dayan,</h2>
 
-      <p>
-        You make ordinary days feel brighter.
-        I'm so happy to have you in my life,
-        and I hope I can make you smile
-        as much as you make me smile.
-      </p>
+        <p>
+          I made this little letter just for you.
+          It's a small way of reminding you how
+          much you mean to me.
+        </p>
 
-      <p>
-        You deserve all the beautiful little
-        things in this world.
-      </p>
+        <p>
+          You make ordinary days feel brighter.
+          I'm so happy to have you in my life.
+          I hope this letter makes you smile.
+        </p>
 
-      <p class="signature">
-        With love, ♡
-      </p>
+        <p>
+          You deserve all the beautiful little
+          things in this world.
+        </p>
+
+        <p class="signature">
+          With love,
+        </p>
+      </div>
+
+      <div class="pocket"></div>
+
+      <div class="name">For Dayan</div>
+
+      <div class="flap"></div>
+
+      <div class="seal">
+        <span class="seal-ornament">✦</span>
+        <span class="seal-letter">D</span>
+      </div>
+
     </div>
-
-    <div class="name">For Dayan</div>
-    <div class="flap"></div>
-    <div class="seal">♥</div>
 
   </div>
 
@@ -226,7 +383,7 @@ button:hover {
   </div>
 
   <button id="openBtn">
-    Open your letter ♡
+    Open your letter
   </button>
 
   <div class="footer">
@@ -236,20 +393,20 @@ button:hover {
 </div>
 
 <script>
-const envelope = document.getElementById("envelope");
+const wrap = document.getElementById("wrap");
 const button = document.getElementById("openBtn");
 const hint = document.getElementById("hint");
 
 button.addEventListener("click", () => {
-  envelope.classList.toggle("open");
+  const opened = wrap.classList.toggle("open");
 
-  if (envelope.classList.contains("open")) {
-    button.textContent = "Close your letter";
-    hint.textContent = "A little message, just for you ♡";
-  } else {
-    button.textContent = "Open your letter ♡";
-    hint.textContent = "A little letter is waiting for you...";
-  }
+  button.textContent = opened
+    ? "Close your letter"
+    : "Open your letter";
+
+  hint.textContent = opened
+    ? "A little message, just for you..."
+    : "A little letter is waiting for you...";
 });
 </script>
 
