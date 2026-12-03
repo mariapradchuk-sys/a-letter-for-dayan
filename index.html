@@ -1,30 +1,258 @@
-index.html
-<div class="letter">
-  <h2>Dear Dayan, ♡</h2>
 
-  <p>
-    I made this little letter just for you.
-    It's a small way of reminding you how
-    much you mean to me.
-  </p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter for Dayan ♡</title>
 
-  <p>
-    You make ordinary days feel brighter.
-    I'm so happy to have you in my life,
-    and I hope I can make you smile
-    as much as you make me smile.
-  </p>
+<style>
+* {
+  box-sizing: border-box;
+}
 
-  <p>
-    You deserve all the beautiful little
-    things in this world.
-  </p>
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(ellipse, #70563d, #241b16 85%);
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+  color: #60442e;
+}
 
-  <p class="signature">
-    With love, ♡
-  </p>
+.container {
+  text-align: center;
+  padding: 25px;
+  width: 100%;
+}
+
+.small {
+  color: #d7c09a;
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-bottom: 35px;
+}
+
+.envelope {
+  position: relative;
+  width: min(340px, 85vw);
+  height: 225px;
+  margin: 50px auto 30px;
+  background: #d8c095;
+  background-image:
+    radial-gradient(ellipse at 20% 20%, #f0dfbb, transparent 55%),
+    linear-gradient(135deg, #ddc89e, #ad9063);
+  box-shadow: 0 15px 40px #0008;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(145deg, transparent 49.5%, #b79b70 50%, transparent 50.5%),
+    linear-gradient(35deg, transparent 49.5%, #c1a77d 50%, transparent 50.5%);
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 58%;
+  background: linear-gradient(160deg, #eddbb6, #b99b6d);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform 1s;
+  z-index: 4;
+}
+
+.seal {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 30% 25%, #a34a42, #692126);
+  color: #f0d7b4;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  z-index: 5;
+  box-shadow: 0 4px 8px #0005;
+  transition: opacity .4s;
+}
+
+.name {
+  position: absolute;
+  top: 70%;
+  width: 100%;
+  font-size: 27px;
+  font-style: italic;
+  z-index: 3;
+}
+
+.letter {
+  position: absolute;
+  left: 5%;
+  width: 90%;
+  bottom: 10px;
+  height: 195px;
+  overflow: hidden;
+  padding: 22px;
+  background:
+    radial-gradient(circle at 15% 15%, #fff8df, transparent 60%),
+    #eddfbd;
+  box-shadow: 0 0 12px #63472b55;
+  text-align: left;
+  transition: transform 1s, height 1s;
+  z-index: 2;
+}
+
+.letter h2 {
+  font-size: 25px;
+  font-weight: normal;
+  font-style: italic;
+}
+
+.letter p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.signature {
+  text-align: right;
+  font-style: italic;
+}
+
+.open .flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.open .seal {
+  opacity: 0;
+}
+
+.open .letter {
+  height: 390px;
+  transform: translateY(-165px);
+  z-index: 6;
+}
+
+.hint {
+  color: #e4d0ad;
+  font-style: italic;
+  margin-top: 30px;
+}
+
+button {
+  background: #762f32;
+  color: #f5e5c7;
+  border: 1px solid #b68b65;
+  padding: 13px 27px;
+  border-radius: 30px;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+button:hover {
+  background: #913d40;
+}
+
+.footer {
+  color: #bda88b;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 35px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="small">
+    A LITTLE SOMETHING FOR SOMEONE SPECIAL
+  </div>
+
+  <div class="envelope" id="envelope">
+
+    <div class="letter">
+      <h2>Dear Dayan, ♡</h2>
+
+      <p>
+        I made this little letter just for you.
+        It's a small way of reminding you how
+        much you mean to me.
+      </p>
+
+      <p>
+        You make ordinary days feel brighter.
+        I'm so happy to have you in my life,
+        and I hope I can make you smile
+        as much as you make me smile.
+      </p>
+
+      <p>
+        You deserve all the beautiful little
+        things in this world.
+      </p>
+
+      <p class="signature">
+        With love, ♡
+      </p>
+    </div>
+
+    <div class="name">For Dayan</div>
+    <div class="flap"></div>
+    <div class="seal">♥</div>
+
+  </div>
+
+  <div class="hint" id="hint">
+    A little letter is waiting for you...
+  </div>
+
+  <button id="openBtn">
+    Open your letter ♡
+  </button>
+
+  <div class="footer">
+    SEALED WITH LOVE
+  </div>
+
 </div>
 
-<div class="name">For Dayan</div>
-<div class="flap"></div>
-<div class="seal">♥</div>
+<script>
+const envelope = document.getElementById("envelope");
+const button = document.getElementById("openBtn");
+const hint = document.getElementById("hint");
+
+button.addEventListener("click", () => {
+  envelope.classList.toggle("open");
+
+  if (envelope.classList.contains("open")) {
+    button.textContent = "Close your letter";
+    hint.textContent = "A little message, just for you ♡";
+  } else {
+    button.textContent = "Open your letter ♡";
+    hint.textContent = "A little letter is waiting for you...";
+  }
+});
+</script>
+
+</body>
+</html>
