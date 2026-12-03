@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#241512"><title>A Letter for Dayan</title>
+<style>
+:root{--ink:#49352c;--wine:#792238;--gold:#c5a36b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:32px 15px;color:#f8eee5;background:radial-gradient(ellipse at 50% 20%,#75402f66,transparent 55%),linear-gradient(145deg,#160f10,#39211e 55%,#1d1112);font-family:Georgia,serif;display:flex;justify-content:center}
+.wrap{width:min(900px,100%);text-align:center}.kicker{font:600 11px Arial;letter-spacing:.32em;text-transform:uppercase;color:#d9bd94;margin:8px 0 30px}
+.scene{width:min(760px,100%);margin:auto;perspective:1200px}.envelope{height:clamp(280px,44vw,440px);position:relative;overflow:hidden;border-radius:8px;background:linear-gradient(145deg,#f8f0e2,#e7d8c0);box-shadow:0 28px 65px #09060699,inset 0 0 0 1px #fff9}
+.back{position:absolute;inset:0;background:linear-gradient(135deg,#eee2cf,#ddc9aa)}
+.back:before,.back:after{content:"";position:absolute;bottom:0;width:0;height:0;border-style:solid}
+.back:before{left:0;border-width:0 0 0 50%;border-color:transparent transparent #e6d6bd transparent}
+.back:after{right:0;border-width:0 50% 0 0;border-color:transparent #f4ead9 transparent transparent}
+.peek{position:absolute;left:8%;right:8%;bottom:7%;height:78%;padding:24px;background:#f8f0df;border:1px solid #d9c7a8;color:var(--ink);display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:0 4px 16px #60472a22}
+.peek h2{font-size:clamp(25px,4vw,39px);font-style:italic;font-weight:normal;margin:0 0 10px}.peek p{font-size:clamp(13px,1.8vw,17px);line-height:1.6;max-width:470px;margin:0}
+.flap{position:absolute;z-index:3;top:0;left:0;width:0;height:0;border-left:min(380px,50vw) solid transparent;border-right:min(380px,50vw) solid transparent;border-top:clamp(150px,22vw,230px) solid #f1e5d2;filter:drop-shadow(0 5px 5px #4c342022);transform-origin:top;transition:transform 1s;backface-visibility:hidden}
+.seal{position:absolute;z-index:4;left:50%;top:48%;transform:translate(-50%,-50%);width:clamp(76px,11vw,112px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:#f8dfb4;font:bold italic clamp(38px,6vw,58px) Georgia;background:radial-gradient(circle at 35% 28%,#d95b66,#a51e36 43%,#6e1026 76%);border:5px double #e6a3a0;box-shadow:0 7px 15px #3a101c88,inset 0 2px 6px #ffd6c755;transition:.5s}
+.seal:after{content:"";position:absolute;inset:7px;border:1px solid #efb6a7;border-radius:50%}
+.scene.open .flap{transform:rotateX(180deg);z-index:1}.scene.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.6)}.scene.open .peek{opacity:0;transition:.3s}
+button{margin-top:24px;border:1px solid #d7b783;border-radius:999px;background:linear-gradient(#a94354,#771e32);color:#fff4e8;padding:14px 30px;font:600 13px Arial;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 22px #09060655}
+.hint{color:#d8c3a9;font-size:14px;font-style:italic;margin:16px}
+.letter{display:none;text-align:left;margin:34px auto 0;max-width:850px;padding:clamp(28px,6vw,62px);color:var(--ink);background:radial-gradient(ellipse at 15% 10%,#fff9e8,transparent 45%),repeating-linear-gradient(0deg,#73523008 0,#73523008 1px,transparent 1px,transparent 5px),linear-gradient(135deg,#f9f0df,#ead9bb);border:1px solid #cbb58e;box-shadow:0 24px 70px #08050588;position:relative}
+.letter:before{content:"";position:absolute;inset:12px;border:1px solid #cdb991;pointer-events:none}.letter.show{display:block;animation:rise .8s both}
+@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+.date{font:11px Arial;letter-spacing:.2em;text-transform:uppercase;color:#92734e;text-align:right}
+.letter h1{font-size:clamp(32px,5vw,48px);font-weight:normal;font-style:italic;margin:22px 0 26px;color:#672b32}
+.copy{font-size:clamp(17px,2.1vw,20px);line-height:1.9}.copy p{margin:0 0 19px}
+.signature{font-size:27px;font-style:italic;color:#762d3c;margin-top:30px}
+.gallery-title{font-size:28px;font-style:italic;font-weight:normal;color:#672b32;margin:44px 0 18px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+figure{margin:0;background:#fffaf0;padding:9px 9px 25px;box-shadow:0 5px 16px #4d362522;transform:rotate(-1deg)}
+figure:nth-child(2){transform:rotate(1.2deg);margin-top:24px}figure:nth-child(3){grid-column:1/-1;width:min(72%,470px);justify-self:center}
+.gallery img{width:100%;height:auto;max-height:430px;object-fit:cover;display:block}figcaption{text-align:center;color:#806b54;font-style:italic;font-size:13px;padding-top:10px}
+.footer{text-align:center;color:#94765b;font:10px Arial;letter-spacing:.25em;text-transform:uppercase;margin-top:36px}
+@media(max-width:560px){body{padding:24px 12px}.envelope{height:290px}.gallery{grid-template-columns:1fr}figure:nth-child(2){margin-top:0}figure:nth-child(3){grid-column:auto;width:100%}.copy{line-height:1.75}}
+</style></head><body><main class="wrap">
+<div class="kicker">A little something for someone special</div>
+<section class="scene" id="scene"><div class="envelope"><div class="back"></div>
+<div class="peek"><h2>For Dayan</h2><p>A few words, a few memories, and something I wanted you to keep.</p></div>
+<div class="flap"></div><div class="seal">D</div></div></section>
+<button id="openBtn">Open your letter</button><p class="hint" id="hint">A little letter is waiting for you.</p>
+<article class="letter" id="letter"><div class="date">A note for you</div><h1>Dear Dayan,</h1>
+<div class="copy">
+<p>I wanted to make you something a little different — something you could open whenever you wanted a reminder of how much you mean to me.</p>
+<p>Sometimes it is the simplest moments that become the best memories. The random conversations, the little jokes, the time we spend together, and all those moments that might seem ordinary to everyone else but mean something to me.</p>
+<p>I’m really glad our paths crossed. You have your own way of making a day better, and I hope you know that your presence is appreciated more than I always manage to say.</p>
+<p>These pictures are little pieces of time I wanted to keep. Every one of them reminds me of a moment I’m happy I got to share with you.</p>
+<p>So here’s a small letter, a few memories, and a reminder that you are someone special to me. I hope this makes you smile whenever you come back to it.</p>
+</div><div class="signature">With love,</div>
+<h2 class="gallery-title">A few memories ✧</h2><div class="gallery">
+<figure><img src="photos/photo-1.jpeg" alt="A photo together"><figcaption>One of our little moments</figcaption></figure>
+<figure><img src="photos/photo-2.jpeg" alt="A photo together"><figcaption>A memory worth keeping</figcaption></figure>
+<figure><img src="photos/photo-3.jpeg" alt="A photo together"><figcaption>And another one to remember</figcaption></figure>
+</div><div class="footer">Sealed with love · D</div></article>
+</main><script>
+document.getElementById('openBtn').addEventListener('click',()=>{document.getElementById('scene').classList.add('open');document.getElementById('letter').classList.add('show');let b=document.getElementById('openBtn');b.textContent='Letter opened';b.disabled=true;document.getElementById('hint').textContent='A little something, just for you.';setTimeout(()=>document.getElementById('letter').scrollIntoView({behavior:'smooth'}),450)});
+</script></body></html>
