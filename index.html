@@ -17,7 +17,7 @@ body{margin:0;min-height:100vh;padding:32px 15px 70px;color:#f8eee5;background:r
 .flap{position:absolute;z-index:3;top:0;left:0;width:0;height:0;border-left:min(380px,50vw) solid transparent;border-right:min(380px,50vw) solid transparent;border-top:clamp(150px,22vw,230px) solid #f1e5d2;filter:drop-shadow(0 5px 5px #4c342022);transform-origin:top;transition:transform 1s;backface-visibility:hidden}
 .seal{position:absolute;z-index:4;left:50%;top:48%;transform:translate(-50%,-50%);width:clamp(76px,11vw,112px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:#f8dfb4;font:bold italic clamp(38px,6vw,58px) Georgia;background:radial-gradient(circle at 35% 28%,#d95b66,#a51e36 43%,#6e1026 76%);border:5px double #e6a3a0;box-shadow:0 7px 15px #3a101c88,inset 0 2px 6px #ffd6c755;transition:.5s}
 .seal:after{content:"";position:absolute;inset:7px;border:1px solid #efb6a7;border-radius:50%}
-.scene.open .flap{transform:rotateX(180deg);z-index:1}.scene.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.6)}.scene.open .peek{opacity:0;transition:.3s}
+.scene.open .flap{transform:rotateX(180deg);z-index:1}.scene.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.6)}.scene.open .peek{opacity:1;transform:translateY(-12px);transition:transform .8s,opacity .3s;z-index:2}
 button{margin-top:24px;border:1px solid #d7b783;border-radius:999px;background:linear-gradient(#a94354,#771e32);color:#fff4e8;padding:14px 30px;font:600 13px Arial;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 22px #09060655}
 .hint{color:#d8c3a9;font-size:14px;font-style:italic;margin:16px}
 /* The letter is a separate, large sheet of textured cotton paper. */
@@ -57,5 +57,5 @@ figure:nth-child(2){transform:rotate(1.2deg);margin-top:26px}figure:nth-child(3)
 <figure><img src="photos/photo-3.jpeg" alt="A photo together"><figcaption>And another one to remember</figcaption></figure>
 </div><div class="footer">Sealed with love · D</div></article>
 </main><script>
-document.getElementById('openBtn').addEventListener('click',()=>{document.getElementById('scene').classList.add('open');document.getElementById('letter').classList.add('show');let b=document.getElementById('openBtn');b.textContent='Letter opened';b.disabled=true;document.getElementById('hint').textContent='A little something, just for you.';setTimeout(()=>document.getElementById('letter').scrollIntoView({behavior:'smooth'}),450)});
+document.getElementById('openBtn').addEventListener('click',()=>{const scene=document.getElementById('scene'),letter=document.getElementById('letter'),btn=document.getElementById('openBtn'),hint=document.getElementById('hint'),kicker=document.querySelector('.kicker');scene.classList.add('open');letter.classList.add('show');btn.textContent='Opening…';btn.disabled=true;hint.textContent='Your letter is unfolding…';setTimeout(()=>{kicker.style.display='none';scene.style.display='none';btn.style.display='none';hint.style.display='none';letter.scrollIntoView({behavior:'smooth',block:'start'});},1250)});
 </script></body></html>
