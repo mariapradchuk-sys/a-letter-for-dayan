@@ -1,10 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#241012">
-<title>A Letter for Dayan</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#241012"><title>A Letter for Dayan</title>
 <style>
 :root{--ink:#49352c;--wine:#792238;--gold:#c5a36b}
 *{box-sizing:border-box}
@@ -48,7 +46,7 @@ button:focus-visible{outline:3px solid #f3d9aa;outline-offset:4px}
 .gallery figure:nth-child(3n){transform:rotate(-.6deg)}
 .gallery figure:hover{transform:translateY(-4px) rotate(0deg);box-shadow:0 16px 28px #4d362566}
 .gallery img{width:100%;height:auto;max-height:460px;object-fit:cover;display:block;background:#e7dbc7}
-figcaption{text-align:center;color:#806b54;font-style:italic;font-size:13px;padding-top:13px}
+.gallery figcaption{text-align:center;color:#806b54;font-style:italic;font-size:13px;padding-top:13px}
 .memory-copy{font-size:clamp(17px,2.1vw,20px);line-height:1.9}
 .memory-copy p{margin:0 0 20px}
 .memory-ending{font-size:27px;font-style:italic;color:#762d3c;margin-top:30px}
@@ -58,9 +56,9 @@ figcaption{text-align:center;color:#806b54;font-style:italic;font-size:13px;padd
 .surprise-envelopes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
 .mini-envelope{appearance:none;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-width:0;min-height:122px;padding:15px 8px 12px;border:1px solid #c5a36b;border-radius:8px;background:linear-gradient(145deg,#8b2b43,#541426 75%);box-shadow:0 8px 18px #3e1b1b44,inset 0 1px 0 #ffffff30;color:#f8e9d4;cursor:pointer;overflow:hidden;text-transform:none;letter-spacing:normal}
 .mini-envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#3e0f1f88 50%),linear-gradient(215deg,transparent 49%,#a64a5d88 50%);opacity:.72;pointer-events:none}
-.mini-envelope:hover{transform:translateY(-4px);filter:brightness(1.1)}
 .mini-envelope .seal{position:relative;z-index:1;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #e7c98f;background:radial-gradient(circle at 35% 28%,#d99b76,#9d3448 62%,#5a1429);box-shadow:0 2px 7px #26091388;color:#f7dfb0;font-size:16px}
 .mini-envelope .envelope-label{position:relative;z-index:1;font:700 10px Arial;letter-spacing:.09em;text-transform:uppercase;color:#fff0df}
+.mini-envelope[aria-expanded="true"]{filter:brightness(1.2);transform:translateY(-3px)}
 .secret-note{display:none;grid-column:1/-1;margin:4px 0 0;padding:20px 18px;background:linear-gradient(135deg,#f5e8cb,#e6d1a9);border:1px solid #b99563;box-shadow:0 8px 20px #4d362533;color:#654735;font-size:17px;line-height:1.65;text-align:center;position:relative}
 .secret-note:before{content:"";position:absolute;inset:8px;border:1px solid #a77c4b66;pointer-events:none}
 .secret-note.open{display:block;animation:noteReveal .45s both}
@@ -79,34 +77,30 @@ figcaption{text-align:center;color:#806b54;font-style:italic;font-size:13px;padd
  .gallery figure:nth-child(even){margin-top:0}.surprise-envelopes{gap:9px}.mini-envelope{min-height:112px;padding:12px 5px}.mini-envelope .envelope-label{font-size:9px}.secret-note{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style>
-</head>
-<body>
-<main class="wrap">
+</style></head>
+<body><main class="wrap">
 <div class="kicker" id="kicker">A little something for someone special</div>
 <section class="scene" id="scene" aria-label="A sealed vintage letter">
- <div class="envelope"><img class="envelope-art" src="envelope-cover.png" alt="A realistic vintage envelope on dark red velvet"></div>
+ <div class="envelope"><img class="envelope-art" src="envelope-cover.png" alt="A realistic vintage ivory envelope sealed with a burgundy wax D on dark red velvet"></div>
  <div class="flap" aria-hidden="true"></div><div class="flying-sheet" aria-hidden="true"></div>
- <div class="open-row" id="openRow"><button id="openBtn">Open your letter</button><p class="hint" id="hint">A little letter is waiting for you.</p></div>
+ <div class="open-row" id="openRow"><button id="openBtn" type="button">Open your letter</button><p class="hint" id="hint">A little letter is waiting for you.</p></div>
 </section>
 <article class="letter" id="letter">
  <div class="letter-page active" data-page="0">
   <div class="date">A note for you</div><h1>Dear Dayan,</h1>
   <div class="copy">
-   <p>I wanted to make you something a little different — something you could open whenever you wanted a reminder of how much you mean to me.</p>
-   <p>Sometimes it is the simplest moments that become the best memories: the random conversations, the little jokes, the time we spend together, and all those moments that might seem ordinary to everyone else but mean something to me.</p>
-   <p>I’m really glad our paths crossed. You have your own way of making a day better, and I hope you know that your presence is appreciated more than I always manage to say.</p>
-   <p>These pictures are little pieces of time I wanted to keep. Every one of them reminds me of a moment I’m happy I got to share with you.</p>
-   <p>So here’s a small letter, a few memories, and a reminder that you are someone special to me. I hope this makes you smile whenever you come back to it.</p>
-  </div>
-  <div class="signature">With love,</div>
+   <p>Dayan, I want to say a huge thank you for coming into my life. I’m so happy for all the moments we’ve shared together. And yes, of course, it’s a little sad that you don’t have much money and can’t pay for me when we go to a café or somewhere else, but that’s okay. I love you just the way you are.</p>
+   <p>Now you’re officially 17! I honestly can’t believe how quickly you’ve grown up. I still remember when you were that shy boy who was afraid to say even a single word, and now look at you — you’ve become such a confident person.</p>
+   <p>And overall, I’m so happy that you keep smiling through every moment of your life, even when things get difficult.</p>
+   <p>Happy birthday, my love! 💋</p>
+  </div><div class="signature">With love,</div>
  </div>
  <div class="letter-page" data-page="1">
-  <h2 class="gallery-title">Our Memories ✧</h2>
+  <h2 class="gallery-title">A few memories ✧</h2>
   <div class="gallery">
    <figure><img src="photos/photo-1.jpeg" alt="A photo together"><figcaption>One of our little moments</figcaption></figure>
    <figure><img src="photos/photo-2.jpeg" alt="A photo together"><figcaption>A memory worth keeping</figcaption></figure>
-   <figure><img src="photos/photo-3.jpeg" alt="A photo together"><figcaption>Another moment to remember</figcaption></figure>
+   <figure><img src="photos/photo-3.jpeg" alt="A photo together"><figcaption>And another one to remember</figcaption></figure>
    <figure><img src="photos/photo-4.jpeg" alt="A memory together"><figcaption>A little moment of ours</figcaption></figure>
    <figure><img src="photos/photo-5.jpeg" alt="A memory together"><figcaption>One more memory to keep</figcaption></figure>
    <figure><img src="photos/photo-6.jpeg" alt="A memory together"><figcaption>And one more for our collection</figcaption></figure>
@@ -195,6 +189,4 @@ document.querySelectorAll('.mini-envelope').forEach(button=>{
   button.setAttribute('aria-expanded',String(!isOpen));
  });
 });
-</script>
-</body>
-</html>
+</script></body></html>
