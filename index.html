@@ -1,43 +1,200 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#241012"><title>A Letter for Dayan</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#241012">
+<title>A Letter for Dayan</title>
 <style>
-:root{--ink:#49352c;--wine:#792238;--gold:#c5a36b}*{box-sizing:border-box}html{min-height:100%;background:#160d10;scroll-behavior:smooth}body{margin:0;min-height:100vh;color:#f8eee5;background:radial-gradient(ellipse at 50% 12%,#75402f66,transparent 55%),linear-gradient(145deg,#160f10,#39211e 55%,#1d1112);font-family:Georgia,serif}.wrap{width:100%;min-height:100vh;text-align:center}.kicker{position:absolute;z-index:5;top:max(22px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:90%;font:600 11px Arial;letter-spacing:.32em;text-transform:uppercase;color:#f0d7b4;text-shadow:0 2px 14px #000;margin:0}.scene{position:relative;width:100%;height:100svh;min-height:560px;overflow:hidden;perspective:1400px;background:#1a0d0e;isolation:isolate}.envelope{position:absolute;inset:0;overflow:hidden;line-height:0;background:#1a0d0e}.envelope-art{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.88) saturate(1.05);transform:scale(1.015);transition:transform 1.3s ease,filter 1.3s ease}.scene:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#10060855 0%,transparent 23%,transparent 70%,#10060877 100%),radial-gradient(ellipse at center,transparent 45%,#09050655 100%);z-index:1}.flap{position:absolute;z-index:2;left:50%;top:24%;width:min(66vw,1050px);height:34%;transform:translateX(-50%);transform-origin:50% 0;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(145deg,#d9bd91dd,#a98256dd 50%,#e0c49add);border:1px solid #f1d9ad88;box-shadow:inset 0 0 45px #4d2a1644;opacity:0;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),opacity .4s}.flying-sheet{position:absolute;z-index:4;left:50%;top:56%;width:min(76vw,680px);height:min(68vh,720px);background:linear-gradient(110deg,#e9d4ad,#c8a77a 48%,#ead8b5);box-shadow:0 22px 65px #090405bb,inset 0 0 45px #79552d33;border:1px solid #f2dfbd;opacity:0;transform:translate(-50%,-50%) scale(.06) rotate(-8deg);pointer-events:none}.flying-sheet:before{content:"";position:absolute;inset:22px;border:1px solid #80603d55}.open-row{position:absolute;z-index:6;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 16px}button{border:1px solid #e3c18c;border-radius:999px;background:linear-gradient(#b64e62,#761d35);color:#fff4e8;padding:15px 32px;font:700 12px Arial;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 26px #09060688;transition:transform .2s,filter .2s}button:hover{transform:translateY(-2px);filter:brightness(1.12)}button:focus-visible{outline:3px solid #f3d9aa;outline-offset:4px}.hint{color:#f3dfc5;font-size:14px;font-style:italic;margin:0;text-shadow:0 2px 9px #000}.scene.open .envelope-art{transform:scale(1.08);filter:brightness(.65)}.scene.open .flap{opacity:1;transform:translateX(-50%) rotateX(180deg)}.scene.open .flying-sheet{animation:sheetFly 1.35s cubic-bezier(.16,.76,.25,1) forwards}@keyframes sheetFly{0%{opacity:0;transform:translate(-50%,-50%) scale(.06) rotate(-8deg)}25%{opacity:1}70%{transform:translate(-50%,-65%) scale(.72) rotate(3deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
-.letter{display:none;position:relative;isolation:isolate;text-align:left;margin:0 auto;width:min(960px,100%);padding:clamp(30px,7vw,76px);color:var(--ink);background:#d9b77f url('paper-texture.png') center center/100% 100% no-repeat;border:0;border-radius:0;box-shadow:0 34px 90px #080505c9;min-height:100svh}.letter:before{content:"";position:absolute;inset:30px;z-index:-1;border:1px solid #70451f55;pointer-events:none;box-shadow:inset 0 0 35px #6c421e33}.letter:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#57300b22,transparent 9%,transparent 91%,#57300b22),linear-gradient(180deg,#4d2b0d1c,transparent 15%,transparent 86%,#4d2b0d26);pointer-events:none}.letter.show{display:block;animation:paperReveal .8s both}@keyframes paperReveal{from{opacity:0;transform:translateY(45px) scale(.96)}to{opacity:1;transform:none}}.letter-page{display:none;min-height:70vh}.letter-page.active{display:block;animation:pageIn .55s both}@keyframes pageIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}.date{font:11px Arial;letter-spacing:.2em;text-transform:uppercase;color:#92734e;text-align:right}.letter h1{font-size:clamp(34px,5vw,52px);font-weight:normal;font-style:italic;margin:24px 0 30px;color:#672b32}.copy{font-size:clamp(17px,2.1vw,20px);line-height:1.95}.copy p{margin:0 0 21px}.signature{font-size:29px;font-style:italic;color:#762d3c;margin-top:34px}.gallery-title{font-size:30px;font-style:italic;font-weight:normal;color:#672b32;margin:10px 0 28px}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}figure{margin:0;background:linear-gradient(135deg,#fffdf5,#e8dcc5);padding:10px 10px 28px;box-shadow:0 8px 19px #4d362544;border:1px solid #d4c3a5;transform:rotate(-1deg)}figure:nth-child(even){transform:rotate(1.2deg);margin-top:18px}.gallery img{width:100%;height:auto;max-height:460px;object-fit:cover;display:block}figcaption{text-align:center;color:#806b54;font-style:italic;font-size:13px;padding-top:12px}.memory-copy{font-size:clamp(17px,2.1vw,20px);line-height:1.9}.memory-copy p{margin:0 0 20px}.memory-ending{font-size:27px;font-style:italic;color:#762d3c;margin-top:30px}.footer{text-align:center;color:#94765b;font:10px Arial;letter-spacing:.25em;text-transform:uppercase;margin-top:42px}.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:34px auto 0;max-width:520px}.nav button{min-width:145px}.nav button:disabled{opacity:.35;cursor:not-allowed;transform:none}.page-count{color:#876747;font:11px Arial;letter-spacing:.16em;text-transform:uppercase}.back-cover{display:block;margin:24px auto 0;background:transparent;color:#704b3c;border-color:#96714d;box-shadow:none}@media(max-width:600px){.kicker{font-size:9px;letter-spacing:.2em}.scene{min-height:540px}.flap{top:29%;width:76vw;height:26%}.open-row{bottom:max(24px,env(safe-area-inset-bottom))}.letter{padding:38px 25px;min-height:100svh}.letter:before{inset:14px}.gallery{grid-template-columns:1fr}.letter-page{min-height:0}.copy,.memory-copy{line-height:1.8}.nav button{min-width:0;padding:13px 17px;font-size:10px}.page-count{font-size:9px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style></head><body><main class="wrap">
+:root{--ink:#49352c;--wine:#792238;--gold:#c5a36b}
+*{box-sizing:border-box}
+html{min-height:100%;background:#160d10;scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:#f8eee5;background:radial-gradient(ellipse at 50% 12%,#75402f66,transparent 55%),linear-gradient(145deg,#160f10,#39211e 55%,#1d1112);font-family:Georgia,serif}
+.wrap{width:100%;min-height:100vh;text-align:center}
+.kicker{position:absolute;z-index:5;top:max(22px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:90%;font:600 11px Arial;letter-spacing:.32em;text-transform:uppercase;color:#f0d7b4;text-shadow:0 2px 14px #000;margin:0}
+.scene{position:relative;width:100%;height:100svh;min-height:560px;overflow:hidden;perspective:1400px;background:#1a0d0e;isolation:isolate}
+.envelope{position:absolute;inset:0;overflow:hidden;line-height:0;background:#1a0d0e}
+.envelope-art{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.88) saturate(1.05);transform:scale(1.015);transition:transform 1.3s ease,filter 1.3s ease}
+.scene:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#10060855 0%,transparent 23%,transparent 70%,#10060877 100%),radial-gradient(ellipse at center,transparent 45%,#09050655 100%);z-index:1}
+.flap{position:absolute;z-index:2;left:50%;top:24%;width:min(66vw,1050px);height:34%;transform:translateX(-50%);transform-origin:50% 0;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(145deg,#d9bd91dd,#a98256dd 50%,#e0c49add);border:1px solid #f1d9ad88;box-shadow:inset 0 0 45px #4d2a1644;opacity:0;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.flying-sheet{position:absolute;z-index:4;left:50%;top:56%;width:min(76vw,680px);height:min(68vh,720px);background:linear-gradient(110deg,#e9d4ad,#c8a77a 48%,#ead8b5);box-shadow:0 22px 65px #090405bb,inset 0 0 45px #79552d33;border:1px solid #f2dfbd;opacity:0;transform:translate(-50%,-50%) scale(.06) rotate(-8deg);pointer-events:none}
+.flying-sheet:before{content:"";position:absolute;inset:22px;border:1px solid #80603d55}
+.open-row{position:absolute;z-index:6;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 16px}
+button{border:1px solid #e3c18c;border-radius:999px;background:linear-gradient(#b64e62,#761d35);color:#fff4e8;padding:15px 32px;font:700 12px Arial;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 26px #09060688;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.12)}
+button:focus-visible{outline:3px solid #f3d9aa;outline-offset:4px}
+.hint{color:#f3dfc5;font-size:14px;font-style:italic;margin:0;text-shadow:0 2px 9px #000}
+.scene.open .envelope-art{transform:scale(1.08);filter:brightness(.65)}
+.scene.open .flap{opacity:1;transform:translateX(-50%) rotateX(180deg)}
+.scene.open .flying-sheet{animation:sheetFly 1.35s cubic-bezier(.16,.76,.25,1) forwards}
+@keyframes sheetFly{0%{opacity:0;transform:translate(-50%,-50%) scale(.06) rotate(-8deg)}25%{opacity:1}70%{transform:translate(-50%,-65%) scale(.72) rotate(3deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
+.letter{display:none;position:relative;isolation:isolate;text-align:left;margin:0 auto;width:min(960px,100%);padding:clamp(30px,7vw,76px);color:var(--ink);background:#d9b77f url('paper-texture.png') center center/100% 100% no-repeat;border:0;border-radius:0;box-shadow:0 34px 90px #080505c9;min-height:100svh}
+.letter:before{content:"";position:absolute;inset:30px;z-index:-1;border:1px solid #70451f55;pointer-events:none;box-shadow:inset 0 0 35px #6c421e33}
+.letter:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#57300b22,transparent 9%,transparent 91%,#57300b22),linear-gradient(180deg,#4d2b0d1c,transparent 15%,transparent 86%,#4d2b0d26);pointer-events:none}
+.letter.show{display:block;animation:paperReveal .8s both}
+@keyframes paperReveal{from{opacity:0;transform:translateY(45px) scale(.96)}to{opacity:1;transform:none}}
+.letter-page{display:none;min-height:70vh}
+.letter-page.active{display:block;animation:pageIn .55s both}
+@keyframes pageIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.date{font:11px Arial;letter-spacing:.2em;text-transform:uppercase;color:#92734e;text-align:right}
+.letter h1{font-size:clamp(34px,5vw,52px);font-weight:normal;font-style:italic;margin:24px 0 30px;color:#672b32}
+.copy{font-size:clamp(17px,2.1vw,20px);line-height:1.95}
+.copy p{margin:0 0 21px}
+.signature{font-size:29px;font-style:italic;color:#762d3c;margin-top:34px}
+.gallery-title{font-size:30px;font-style:italic;font-weight:normal;color:#672b32;margin:10px 0 28px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px;align-items:start}
+.gallery figure{position:relative;margin:0;background:linear-gradient(135deg,#fffef8,#eee4d2 72%,#e3d5bd);padding:11px 11px 36px;border:1px solid #d4c3a5;box-shadow:0 10px 22px #4d362555,0 2px 4px #4d362522;transform:rotate(-1deg);transition:transform .25s ease,box-shadow .25s ease}
+.gallery figure:nth-child(even){transform:rotate(1.2deg);margin-top:18px}
+.gallery figure:nth-child(3n){transform:rotate(-.6deg)}
+.gallery figure:hover{transform:translateY(-4px) rotate(0deg);box-shadow:0 16px 28px #4d362566}
+.gallery img{width:100%;height:auto;max-height:460px;object-fit:cover;display:block;background:#e7dbc7}
+figcaption{text-align:center;color:#806b54;font-style:italic;font-size:13px;padding-top:13px}
+.memory-copy{font-size:clamp(17px,2.1vw,20px);line-height:1.9}
+.memory-copy p{margin:0 0 20px}
+.memory-ending{font-size:27px;font-style:italic;color:#762d3c;margin-top:30px}
+.surprise-area{margin:46px auto 10px;text-align:center}
+.surprise-heading{font-size:25px;font-style:italic;font-weight:normal;color:#672b32;margin:0 0 8px}
+.surprise-subtitle{font-size:14px;color:#806b54;font-style:italic;margin:0 0 22px}
+.surprise-envelopes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.mini-envelope{appearance:none;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-width:0;min-height:122px;padding:15px 8px 12px;border:1px solid #c5a36b;border-radius:8px;background:linear-gradient(145deg,#8b2b43,#541426 75%);box-shadow:0 8px 18px #3e1b1b44,inset 0 1px 0 #ffffff30;color:#f8e9d4;cursor:pointer;overflow:hidden;text-transform:none;letter-spacing:normal}
+.mini-envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#3e0f1f88 50%),linear-gradient(215deg,transparent 49%,#a64a5d88 50%);opacity:.72;pointer-events:none}
+.mini-envelope:hover{transform:translateY(-4px);filter:brightness(1.1)}
+.mini-envelope .seal{position:relative;z-index:1;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #e7c98f;background:radial-gradient(circle at 35% 28%,#d99b76,#9d3448 62%,#5a1429);box-shadow:0 2px 7px #26091388;color:#f7dfb0;font-size:16px}
+.mini-envelope .envelope-label{position:relative;z-index:1;font:700 10px Arial;letter-spacing:.09em;text-transform:uppercase;color:#fff0df}
+.secret-note{display:none;grid-column:1/-1;margin:4px 0 0;padding:20px 18px;background:linear-gradient(135deg,#f5e8cb,#e6d1a9);border:1px solid #b99563;box-shadow:0 8px 20px #4d362533;color:#654735;font-size:17px;line-height:1.65;text-align:center;position:relative}
+.secret-note:before{content:"";position:absolute;inset:8px;border:1px solid #a77c4b66;pointer-events:none}
+.secret-note.open{display:block;animation:noteReveal .45s both}
+@keyframes noteReveal{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.secret-note p{position:relative;margin:0}
+.footer{text-align:center;color:#94765b;font:10px Arial;letter-spacing:.25em;text-transform:uppercase;margin-top:42px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:34px auto 0;max-width:520px}
+.nav button{min-width:145px}
+.nav button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.page-count{color:#876747;font:11px Arial;letter-spacing:.16em;text-transform:uppercase}
+.back-cover{display:block;margin:24px auto 0;background:transparent;color:#704b3c;border-color:#96714d;box-shadow:none}
+@media(max-width:600px){
+ .kicker{font-size:9px;letter-spacing:.2em}.scene{min-height:540px}.flap{top:29%;width:76vw;height:26%}.open-row{bottom:max(24px,env(safe-area-inset-bottom))}
+ .letter{padding:38px 25px;min-height:100svh}.letter:before{inset:14px}.gallery{grid-template-columns:1fr}.letter-page{min-height:0}
+ .copy,.memory-copy{line-height:1.8}.nav button{min-width:0;padding:13px 17px;font-size:10px}.page-count{font-size:9px}
+ .gallery figure:nth-child(even){margin-top:0}.surprise-envelopes{gap:9px}.mini-envelope{min-height:112px;padding:12px 5px}.mini-envelope .envelope-label{font-size:9px}.secret-note{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
 <div class="kicker" id="kicker">A little something for someone special</div>
-<section class="scene" id="scene" aria-label="A sealed vintage letter"><div class="envelope"><img class="envelope-art" src="envelope-cover.png" alt="A realistic vintage envelope on dark red velvet"></div><div class="flap" aria-hidden="true"></div><div class="flying-sheet" aria-hidden="true"></div><div class="open-row" id="openRow"><button id="openBtn">Open your letter</button><p class="hint" id="hint">A little letter is waiting for you.</p></div></section>
+<section class="scene" id="scene" aria-label="A sealed vintage letter">
+ <div class="envelope"><img class="envelope-art" src="envelope-cover.png" alt="A realistic vintage envelope on dark red velvet"></div>
+ <div class="flap" aria-hidden="true"></div><div class="flying-sheet" aria-hidden="true"></div>
+ <div class="open-row" id="openRow"><button id="openBtn">Open your letter</button><p class="hint" id="hint">A little letter is waiting for you.</p></div>
+</section>
 <article class="letter" id="letter">
-<div class="letter-page active" data-page="0"><div class="date">A note for you</div><h1>Dear Dayan,</h1><div class="copy">
-<p>I wanted to make you something a little different — something you could open whenever you wanted a reminder of how much you mean to me.</p>
-<p>Sometimes it is the simplest moments that become the best memories: the random conversations, the little jokes, the time we spend together, and all those moments that might seem ordinary to everyone else but mean something to me.</p>
-<p>I’m really glad our paths crossed. You have your own way of making a day better, and I hope you know that your presence is appreciated more than I always manage to say.</p>
-<p>These pictures are little pieces of time I wanted to keep. Every one of them reminds me of a moment I’m happy I got to share with you.</p>
-<p>So here’s a small letter, a few memories, and a reminder that you are someone special to me. I hope this makes you smile whenever you come back to it.</p>
-</div><div class="signature">With love,</div></div>
-<div class="letter-page" data-page="1"><h2 class="gallery-title">Our Memories ✧</h2><div class="gallery">
-<figure><img src="photos/photo-1.jpeg" alt="A photo together"><figcaption>One of our little moments</figcaption></figure>
-<figure><img src="photos/photo-2.jpeg" alt="A photo together"><figcaption>A memory worth keeping</figcaption></figure>
-<figure><img src="photos/photo-3.jpeg" alt="A photo together"><figcaption>Another moment to remember</figcaption></figure>
-<figure><img src="photos/photo-4.jpeg" alt="A memory together"><figcaption>A little moment of ours</figcaption></figure>
-<figure><img src="photos/photo-5.jpeg" alt="A memory together"><figcaption>One more memory to keep</figcaption></figure>
-<figure><img src="photos/photo-6.jpeg" alt="A memory together"><figcaption>And one more for our collection</figcaption></figure>
-</div></div>
-<div class="letter-page" data-page="2"><div class="date">A page just for us</div><h2 class="gallery-title">Our Little Memories ♡</h2><div class="memory-copy">
-<p>I want to say thank you for all the memories we have created together. Thank you for letting me bite you and for being so patient with me, even when my bites got a little too much. 😂</p>
-<p>Thank you for always being there for me, even when I don't need help. Thank you for trusting me enough to introduce me to your family. It honestly means more to me than you probably realise.</p>
-<p>I love spending time with you, even when you're sad, upset or in a bad mood. I love you exactly the way you are, not just on your best days, but on the difficult ones too.</p>
-<p>And I am STILL in shock that all of this started with WhatsApp. 😂 Who would've thought that one little conversation would turn into so many memories, inside jokes and moments that mean so much to me?</p>
-<p>I hope this is only the beginning. I want more random pictures, more silly moments, more laughter, more adventures and more memories that we'll talk about years from now.</p>
-<p>One day, I hope we'll look back at all these pictures and smile, remembering how everything started.</p>
-</div><div class="memory-ending">I'm so glad it was you. ♡</div></div>
-<div class="footer">Sealed with love · D</div></article>
-<div class="nav" id="nav" hidden><button id="prevBtn" type="button">← Back</button><span class="page-count" id="pageCount">1 / 3</span><button id="nextBtn" type="button">Next →</button></div><button class="back-cover" id="coverBtn" type="button" hidden>↶ Back to envelope</button>
-</main><script>
-const scene=document.getElementById('scene');const letter=document.getElementById('letter');const pages=[...document.querySelectorAll('.letter-page')];const nav=document.getElementById('nav');const prev=document.getElementById('prevBtn');const next=document.getElementById('nextBtn');const count=document.getElementById('pageCount');const coverBtn=document.getElementById('coverBtn');let currentPage=0;
-function showPage(index){currentPage=Math.max(0,Math.min(pages.length-1,index));pages.forEach((page,i)=>page.classList.toggle('active',i===currentPage));prev.disabled=currentPage===0;next.textContent=currentPage===pages.length-1?'Finish':'Next →';count.textContent=`${currentPage+1} / ${pages.length}`;window.scrollTo({top:0,behavior:'smooth'});}
-document.getElementById('openBtn').addEventListener('click',()=>{scene.classList.add('open');document.getElementById('openBtn').disabled=true;document.getElementById('hint').textContent='Your letter is unfolding…';setTimeout(()=>{scene.hidden=true;document.getElementById('kicker').hidden=true;letter.classList.add('show');nav.hidden=false;coverBtn.hidden=false;showPage(0);},1350);});
-prev.addEventListener('click',()=>showPage(currentPage-1));next.addEventListener('click',()=>{if(currentPage<pages.length-1)showPage(currentPage+1);else showPage(0);});
-coverBtn.addEventListener('click',()=>{letter.classList.remove('show');nav.hidden=true;coverBtn.hidden=true;scene.hidden=false;scene.classList.remove('open');document.getElementById('kicker').hidden=false;document.getElementById('openBtn').disabled=false;document.getElementById('hint').textContent='A little letter is waiting for you.';window.scrollTo({top:0,behavior:'smooth'});});
-</script></body></html>
+ <div class="letter-page active" data-page="0">
+  <div class="date">A note for you</div><h1>Dear Dayan,</h1>
+  <div class="copy">
+   <p>I wanted to make you something a little different — something you could open whenever you wanted a reminder of how much you mean to me.</p>
+   <p>Sometimes it is the simplest moments that become the best memories: the random conversations, the little jokes, the time we spend together, and all those moments that might seem ordinary to everyone else but mean something to me.</p>
+   <p>I’m really glad our paths crossed. You have your own way of making a day better, and I hope you know that your presence is appreciated more than I always manage to say.</p>
+   <p>These pictures are little pieces of time I wanted to keep. Every one of them reminds me of a moment I’m happy I got to share with you.</p>
+   <p>So here’s a small letter, a few memories, and a reminder that you are someone special to me. I hope this makes you smile whenever you come back to it.</p>
+  </div>
+  <div class="signature">With love,</div>
+ </div>
+ <div class="letter-page" data-page="1">
+  <h2 class="gallery-title">Our Memories ✧</h2>
+  <div class="gallery">
+   <figure><img src="photos/photo-1.jpeg" alt="A photo together"><figcaption>One of our little moments</figcaption></figure>
+   <figure><img src="photos/photo-2.jpeg" alt="A photo together"><figcaption>A memory worth keeping</figcaption></figure>
+   <figure><img src="photos/photo-3.jpeg" alt="A photo together"><figcaption>Another moment to remember</figcaption></figure>
+   <figure><img src="photos/photo-4.jpeg" alt="A memory together"><figcaption>A little moment of ours</figcaption></figure>
+   <figure><img src="photos/photo-5.jpeg" alt="A memory together"><figcaption>One more memory to keep</figcaption></figure>
+   <figure><img src="photos/photo-6.jpeg" alt="A memory together"><figcaption>And one more for our collection</figcaption></figure>
+  </div>
+ </div>
+ <div class="letter-page" data-page="2">
+  <div class="date">A page just for us</div>
+  <h2 class="gallery-title">Our Little Memories ♡</h2>
+  <div class="memory-copy">
+   <p>I want to say thank you for all the memories we have created together. Thank you for letting me bite you and for being so patient with me, even when my bites got a little too much. 😂</p>
+   <p>Thank you for always being there for me, even when I don't need help. Thank you for trusting me enough to introduce me to your family. It honestly means more to me than you probably realise.</p>
+   <p>I love spending time with you, even when you're sad, upset or in a bad mood. I love you exactly the way you are, not just on your best days, but on the difficult ones too.</p>
+   <p>And I am STILL in shock that all of this started with WhatsApp. 😂 Who would've thought that one little conversation would turn into so many memories, inside jokes and moments that mean so much to me?</p>
+   <p>I hope this is only the beginning. I want more random pictures, more silly moments, more laughter, more adventures and more memories that we'll talk about years from now.</p>
+   <p>One day, I hope we'll look back at all these pictures and smile, remembering how everything started.</p>
+  </div>
+  <div class="memory-ending">I'm so glad it was you. ♡</div>
+  <section class="surprise-area" aria-label="Little surprises">
+   <h3 class="surprise-heading">A few little surprises ♡</h3>
+   <p class="surprise-subtitle">Choose an envelope to open your secret note</p>
+   <div class="surprise-envelopes">
+    <button class="mini-envelope" type="button" aria-expanded="false" aria-controls="note-1" data-note="note-1"><span class="seal">♡</span><span class="envelope-label">Open me 💌</span></button>
+    <button class="mini-envelope" type="button" aria-expanded="false" aria-controls="note-2" data-note="note-2"><span class="seal">✦</span><span class="envelope-label">A secret ❤️</span></button>
+    <button class="mini-envelope" type="button" aria-expanded="false" aria-controls="note-3" data-note="note-3"><span class="seal">♥</span><span class="envelope-label">For you 🥹</span></button>
+    <div class="secret-note" id="note-1" role="status"><p>You make even the most ordinary days feel special. I'm so grateful for every little moment with you. ♡</p></div>
+    <div class="secret-note" id="note-2" role="status"><p>One of my favourite things is being able to laugh with you over the silliest things. I hope we never stop doing that. 😂</p></div>
+    <div class="secret-note" id="note-3" role="status"><p>Here's to more photos, more adventures, more inside jokes and many more memories together. I'm glad it's you. ❤️</p></div>
+   </div>
+  </section>
+ </div>
+ <div class="footer">Sealed with love · D</div>
+</article>
+<div class="nav" id="nav" hidden><button id="prevBtn" type="button">← Back</button><span class="page-count" id="pageCount">1 / 3</span><button id="nextBtn" type="button">Next →</button></div>
+<button class="back-cover" id="coverBtn" type="button" hidden>↶ Back to envelope</button>
+</main>
+<script>
+const scene=document.getElementById('scene');
+const letter=document.getElementById('letter');
+const pages=[...document.querySelectorAll('.letter-page')];
+const nav=document.getElementById('nav');
+const prev=document.getElementById('prevBtn');
+const next=document.getElementById('nextBtn');
+const count=document.getElementById('pageCount');
+const coverBtn=document.getElementById('coverBtn');
+let currentPage=0;
+function showPage(index){
+ currentPage=Math.max(0,Math.min(pages.length-1,index));
+ pages.forEach((page,i)=>page.classList.toggle('active',i===currentPage));
+ prev.disabled=currentPage===0;
+ next.textContent=currentPage===pages.length-1?'Finish':'Next →';
+ count.textContent=`${currentPage+1} / ${pages.length}`;
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('openBtn').addEventListener('click',()=>{
+ scene.classList.add('open');
+ document.getElementById('openBtn').disabled=true;
+ document.getElementById('hint').textContent='Your letter is unfolding…';
+ setTimeout(()=>{
+  scene.hidden=true;
+  document.getElementById('kicker').hidden=true;
+  letter.classList.add('show');
+  nav.hidden=false;
+  coverBtn.hidden=false;
+  showPage(0);
+ },1350);
+});
+prev.addEventListener('click',()=>showPage(currentPage-1));
+next.addEventListener('click',()=>{
+ if(currentPage<pages.length-1)showPage(currentPage+1);
+ else showPage(0);
+});
+coverBtn.addEventListener('click',()=>{
+ letter.classList.remove('show');
+ nav.hidden=true;coverBtn.hidden=true;
+ scene.hidden=false;scene.classList.remove('open');
+ document.getElementById('kicker').hidden=false;
+ document.getElementById('openBtn').disabled=false;
+ document.getElementById('hint').textContent='A little letter is waiting for you.';
+ window.scrollTo({top:0,behavior:'smooth'});
+});
+document.querySelectorAll('.mini-envelope').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const note=document.getElementById(button.dataset.note);
+  const isOpen=note.classList.contains('open');
+  note.classList.toggle('open',!isOpen);
+  button.setAttribute('aria-expanded',String(!isOpen));
+ });
+});
+</script>
+</body>
+</html>
